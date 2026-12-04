@@ -1,6 +1,7 @@
 package frc.robot;
 
 import static edu.wpi.first.units.Units.Amps;
+
 import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.wpilibj.RobotBase;
 
@@ -13,13 +14,9 @@ public final class Constants {
   public static final Mode simMode = Mode.SIM;
   public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
 
-  public static class Locations {
+  public static class Locations {}
 
-  }
-
-  public static class Tolerances {
-
-  }
+  public static class Tolerances {}
 
   public static class CurrentLimits {
     public static final Current DRIVE_STATOR = Amps.of(70);
@@ -27,9 +24,7 @@ public final class Constants {
     public static final Current STEER_STATOR = Amps.of(60);
   }
 
-  public static class CanIds {
-
-  }
+  public static class CanIds {}
 
   public static enum Mode {
     /** Running on a real robot. */

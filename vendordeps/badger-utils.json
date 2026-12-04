@@ -1,34 +1,34 @@
 {
-    "javaDependencies": [
-        {
-            "groupId": "com.github.team1306",
-            "artifactId": "badger-utils",
-            "version": "2026.3.5"
-        }
-    ],
-    "fileName": "badger-utils.json",
-    "frcYear": "2026",
-    "jsonUrl": "https://raw.githubusercontent.com/team1306/badger-utils/2026-version/vendordep.json",
-    "name": "BadgerUtil",
-    "jniDependencies": [],
-    "mavenUrls": [
-        "https://jitpack.io"
-    ],
-    "cppDependencies": [],
-    "version": "2026.3.5",
-    "uuid": "98c58c53-7a46-49a6-869e-e08f9b7e7f9e",
-    "requires": [
-        {
-            "uuid": "d820cc26-74e3-11ec-90d6-0242ac120003",
-            "errorMessage": "AdvantageKit is required!",
-            "offlineFileName": "AdvantageKit.json",
-            "onlineUrl": "https://github.com/Mechanical-Advantage/AdvantageKit/releases/latest/download/AdvantageKit.json"
-        },
-        {
-            "uuid": "e995de00-2c64-4df5-8831-c1441420ff19",
-            "errorMessage": "Phoenix 6 is required!",
-            "offlineFileName": "Phoenix6-26.3.0.json",
-            "onlineUrl": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/latest/Phoenix6-frc2026-latest.json"
-        }
-    ]
+  "javaDependencies": [
+    {
+      "groupId": "com.github.team1306",
+      "artifactId": "badger-utils",
+      "version": "2026.3.5"
+    }
+  ],
+  "fileName": "badger-utils.json",
+  "frcYear": "2026",
+  "jsonUrl": "https://raw.githubusercontent.com/team1306/badger-utils/2026-version/vendordep.json",
+  "name": "BadgerUtil",
+  "jniDependencies": [],
+  "mavenUrls": [
+    "https://jitpack.io"
+  ],
+  "cppDependencies": [],
+  "version": "2026.3.5",
+  "uuid": "98c58c53-7a46-49a6-869e-e08f9b7e7f9e",
+  "requires": [
+    {
+      "uuid": "d820cc26-74e3-11ec-90d6-0242ac120003",
+      "errorMessage": "AdvantageKit is required!",
+      "offlineFileName": "AdvantageKit.json",
+      "onlineUrl": "https://github.com/Mechanical-Advantage/AdvantageKit/releases/latest/download/AdvantageKit.json"
+    },
+    {
+      "uuid": "e995de00-2c64-4df5-8831-c1441420ff19",
+      "errorMessage": "Phoenix 6 is required!",
+      "offlineFileName": "Phoenix6-26.3.0.json",
+      "onlineUrl": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/latest/Phoenix6-frc2026-latest.json"
+    }
+  ]
 }

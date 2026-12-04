@@ -1,4 +1,4 @@
-package frc.robot.subsystems.drive.climber;
+package frc.robot.subsystems.climber;
 import org.littletonrobotics.junction.AutoLog;
 
 import badgerutils.advantagekit.talonfx.LoggedTalonFX;

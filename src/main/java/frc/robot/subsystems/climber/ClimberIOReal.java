@@ -1,4 +1,4 @@
-package frc.robot.subsystems.drive.climber;
+package frc.robot.subsystems.climber;
 
 import com.ctre.phoenix6.controls.DutyCycleOut;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -34,6 +34,6 @@ public class ClimberIOReal implements ClimberIO {
         dutyCycleRequest.Output = dutyCycle;
         motorGroup.setControl(dutyCycleRequest);
     }
-    
+
 
 }

@@ -27,13 +27,12 @@ public class CompetitionControllerMapping extends ControllerMapping {
     // Drive with stick
     drive.setDefaultCommand(
         DriveCommands.joystickDriveCommand(
-                drive,
-                () -> -driverController.getLeftY(),
-                () -> -driverController.getLeftX(),
-                () -> -driverController.getRightX(),
-                () -> 1,
-                () -> 1));
-
+            drive,
+            () -> -driverController.getLeftY(),
+            () -> -driverController.getLeftX(),
+            () -> -driverController.getRightX(),
+            () -> 1,
+            () -> 1));
 
     /* ---P1--- */
 

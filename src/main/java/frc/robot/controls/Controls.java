@@ -24,18 +24,14 @@ public class Controls {
 
   private static final Set<Supplier<Trigger>> persistentTriggers = new HashSet<>();
 
-  public Controls(
-      Drive drivetrain) {
+  public Controls(Drive drivetrain) {
     DriverStation.silenceJoystickConnectionWarning(true);
     driverController = new CommandXboxController(0);
     operatorController = new CommandXboxController(1);
 
     mappings.put(
         ControlStates.COMPETITION,
-        new CompetitionControllerMapping(
-            driverController,
-            operatorController,
-            drivetrain));
+        new CompetitionControllerMapping(driverController, operatorController, drivetrain));
 
     Consumer<Enum<ControlStates>> onChange =
         (nextState) -> {

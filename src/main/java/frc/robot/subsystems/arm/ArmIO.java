@@ -10,11 +10,8 @@ public interface ArmIO {
     public LoggedTalonFX hingeMotor;
   }
 
-  public void setAngle(Angle a);
+  public default void setAngle(Angle a) {}
 
-  public void reset();
-
-  public void blowUp();
-
-  public void updateInputs(ArmIOInputs inputs);
+  public default void updateInputs(ArmIOInputs inputs) {}
+  ;
 }

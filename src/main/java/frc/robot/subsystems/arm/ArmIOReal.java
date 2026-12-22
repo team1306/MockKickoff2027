@@ -4,25 +4,21 @@ import badgerutils.advantagekit.talonfx.TalonFXSignals;
 import com.ctre.phoenix6.controls.MotionMagicTorqueCurrentFOC;
 import com.ctre.phoenix6.hardware.TalonFX;
 import edu.wpi.first.units.measure.Angle;
+import frc.robot.Constants;
 
 public class ArmIOReal implements ArmIO {
-  private TalonFX hingeMotor = new TalonFX(1);
+  private TalonFX hingeMotor = new TalonFX(Constants.CanIds.ARM_MOTOR_ID);
   private TalonFXSignals hingeMotorSignals = new TalonFXSignals(hingeMotor);
   private final MotionMagicTorqueCurrentFOC positionRequest = new MotionMagicTorqueCurrentFOC(0);
+
+  public ArmIOReal() {
+    hingeMotor.getConfigurator().apply(ArmConstants.MOTOR_CONFIG_CW);
+  }
 
   @Override
   public void setAngle(Angle a) {
     positionRequest.withPosition(a);
     hingeMotor.setControl(positionRequest);
-  }
-
-  @Override
-  public void reset() {}
-
-  @Override
-  public void blowUp() {
-    System.out.println("***ARM PANIC***");
-    System.exit(0);
   }
 
   @Override

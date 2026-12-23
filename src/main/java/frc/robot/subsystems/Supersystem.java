@@ -62,7 +62,9 @@ public class Supersystem {
   private void setHPPlacingState() {}
 
   private void setNeutralState() {
-
+    cancelCommand(arm);
+    cancelCommand(elevator);
+    cancelCommand(intake);
   }
 
   public static void scheduleCommand(Command command) {

@@ -61,9 +61,18 @@ public class Supersystem {
 
   private void setHPPlacingState() {}
 
-  private void setNeutralState() {}
+  private void setNeutralState() {
 
-  public static void scheduleCommand(Command command) {}
+  }
+
+  public static void scheduleCommand(Command command) {
+    for (Subsystem requriement : command.getRequirements()) {
+        if (requriement.getCurrentCommand() != command) {
+            CommandScheduler.getInstance().schedule(command);
+            return;
+        }
+    }
+  }
 
   public static void cancelCommand(Subsystem subsystem) {
     if (subsystem.getCurrentCommand() == subsystem.getDefaultCommand()) return;

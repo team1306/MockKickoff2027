@@ -1,10 +1,13 @@
 package frc.robot.subsystems;
 
+import org.littletonrobotics.junction.Logger;
+
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.Subsystem;
 import frc.robot.subsystems.arm.Arm;
 import frc.robot.subsystems.drive.Drive;
+import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.intake.Intake;
 
 public class Supersystem {
@@ -12,20 +15,49 @@ public class Supersystem {
   private final Drive drive;
   private final Arm arm;
   private final Intake intake;
+  private final Elevator elevator;
 
-  public Supersystem(Drive drive, Arm arm, Intake intake) {
+  public Supersystem(Drive drive, Arm arm, Elevator elevator, Intake intake) {
     this.drive = drive;
     this.arm = arm;
     this.intake = intake;
+    this.elevator = elevator;
   }
 
-  public void setState() {}
+  public void setState(SuperStates state) {
+    Logger.recordOutput("Superstate", state.name());
+
+    switch (state) {
+      case CLIMBING:
+        setClimbingState();
+        break;
+      case FLOOR_PICKUP:
+        setFloorPickupState();
+        break;
+      case SWITCH_PLACING:
+        setSwitchPlacingState();
+        break;
+      case SCALE_PlACING:
+        setScalePlacingState();
+        break;
+      case HP_PLACING:
+        setHPPlacingState();
+        break;
+      case NEUTRAL:
+        setNeutralState();
+        break;
+      default:
+        break;
+    }
+  }
 
   private void setClimbingState() {}
 
   private void setFloorPickupState() {}
 
   private void setSwitchPlacingState() {}
+
+  private void setScalePlacingState() {}
 
   private void setHPPlacingState() {}
 

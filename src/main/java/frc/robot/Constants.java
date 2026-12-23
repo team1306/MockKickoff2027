@@ -24,7 +24,10 @@ public final class Constants {
     public static final Current STEER_STATOR = Amps.of(60);
   }
 
-  public static class CanIds {}
+  public static class CanIds {
+    public static final int ARM_MOTOR_ID = 37;
+    public static final int ARM_ENCODER_ID = 38;
+  }
 
   public static enum Mode {
     /** Running on a real robot. */

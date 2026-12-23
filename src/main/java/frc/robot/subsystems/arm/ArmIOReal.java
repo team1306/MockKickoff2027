@@ -1,7 +1,9 @@
 package frc.robot.subsystems.arm;
 
+import badgerutils.advantagekit.cancoder.CANCoderSignals;
 import badgerutils.advantagekit.talonfx.TalonFXSignals;
 import com.ctre.phoenix6.controls.MotionMagicTorqueCurrentFOC;
+import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.TalonFX;
 import edu.wpi.first.units.measure.Angle;
 import frc.robot.Constants;
@@ -9,6 +11,8 @@ import frc.robot.Constants;
 public class ArmIOReal implements ArmIO {
   private TalonFX hingeMotor = new TalonFX(Constants.CanIds.ARM_MOTOR_ID);
   private TalonFXSignals hingeMotorSignals = new TalonFXSignals(hingeMotor);
+  private final CANcoder encoder = new CANcoder(2);
+  private final CANCoderSignals encoderSignals = new CANCoderSignals(encoder);
   private final MotionMagicTorqueCurrentFOC positionRequest = new MotionMagicTorqueCurrentFOC(0);
 
   public ArmIOReal() {
@@ -24,5 +28,6 @@ public class ArmIOReal implements ArmIO {
   @Override
   public void updateInputs(ArmIOInputs inputs) {
     inputs.hingeMotor = hingeMotorSignals.createLoggedTalonFX();
+    inputs.encoder = encoderSignals.createLoggedCANCoder();
   }
 }

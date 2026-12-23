@@ -13,6 +13,7 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.signals.StaticFeedforwardSignValue;
 import edu.wpi.first.units.measure.AngularAcceleration;
 import edu.wpi.first.units.measure.AngularVelocity;
+import frc.robot.Constants;
 
 public
 class ArmConstants { // THIS IS NOT TUNED AT ALL BE CAREFUUL //idk if arm_cosine needs extra setup
@@ -42,7 +43,7 @@ class ArmConstants { // THIS IS NOT TUNED AT ALL BE CAREFUUL //idk if arm_cosine
           .withMotionMagic(MotorConfigUtils.createMotionMagicConfig(MAX_VELOICTY, MAX_ACCELERATION))
           .withFeedback(
               MotorConfigUtils.createCanCoderFeedbackConfig(
-                  new CANcoder(frc.robot.Constants.CanIds.ARM_MOTOR_ID),
+                  new CANcoder(Constants.CanIds.ARM_ENCODER_ID),
                   MOTOR_TO_SENSOR_RATIO,
                   SENSOR_TO_MECHANISM_RATIO));
   public static final TalonFXConfiguration MOTOR_CONFIG_CCW =

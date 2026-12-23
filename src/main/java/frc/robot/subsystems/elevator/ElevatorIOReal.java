@@ -5,7 +5,6 @@ import static edu.wpi.first.units.Units.Inches;
 import badgerutils.advantagekit.PIDTunable;
 import badgerutils.advantagekit.talonfx.TalonFXSignals;
 import badgerutils.motor.MotorGroup;
-
 import com.ctre.phoenix6.configs.SlotConfigs;
 import com.ctre.phoenix6.controls.DutyCycleOut;
 import com.ctre.phoenix6.controls.MotionMagicTorqueCurrentFOC;
@@ -21,7 +20,9 @@ public class ElevatorIOReal implements ElevatorIO {
   private final TalonFXSignals leftMotorSignals = new TalonFXSignals(leftMotor);
   private final TalonFXSignals rightMotorSignals = new TalonFXSignals(rightMotor);
 
-  private final PIDTunable pidTunable = new PIDTunable("Arm", SlotConfigs.from(ElevatorConstants.MOTOR_CONFIG_CW.Slot0), leftMotor, rightMotor);  
+  private final PIDTunable pidTunable =
+      new PIDTunable(
+          "Arm", SlotConfigs.from(ElevatorConstants.MOTOR_CONFIG_CW.Slot0), leftMotor, rightMotor);
 
   private final MotorGroup motorGroup = new MotorGroup(leftMotor, rightMotor);
 

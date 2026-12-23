@@ -46,7 +46,6 @@ public class Elevator extends SubsystemBase {
         });
   }
 
-
   public Command homeMotorsCommand() {
     Command goDownCommand =
         Commands.race(setDutyCycleCommand(-0.1), waitUntilCurrentZeroCommand())

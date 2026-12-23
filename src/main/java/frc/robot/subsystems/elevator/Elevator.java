@@ -31,35 +31,25 @@ public class Elevator extends SubsystemBase {
     Logger.recordOutput("Elevator/Requested Position", height);
   }
 
-  public Command setPositionCommand(Distance levelenum) {
-    return Commands.startEnd(() -> setPosition(levelenum), () -> {}, this);
+  public Command setPositionCommand(Distance height) {
+    return Commands.startEnd(() -> setPosition(height), () -> {}, this);
   }
 
   public Command setDutyCycleCommand(double speed) {
     return Commands.startEnd(() -> io.setDutyCycle(speed), () -> {}, this);
   }
 
-  public Command waitUntilCurrentZero() {
+  public Command waitUntilCurrentZeroCommand() {
     return Commands.waitUntil(
         () -> {
           return io.getCurrent().in(Amps) > 2;
         });
   }
 
-  public Command mySequentialCommand() {
-    Command deadlineCommand = Commands.waitSeconds(1);
 
-    Command command1 = setPositionCommand(ElevatorPositions.LEVEL_1.height).withTimeout(1);
-    Command command2 = setPositionCommand(ElevatorPositions.LEVEL_2.height).withTimeout(1);
-    Command command3 =
-        setPositionCommand(ElevatorPositions.LEVEL_3.height).withDeadline(deadlineCommand);
-    Command command4 = command1.andThen(command2).andThen(command3);
-    return command4;
-  }
-
-  public Command GoToBottom() {
+  public Command homeMotorsCommand() {
     Command goDownCommand =
-        Commands.race(setDutyCycleCommand(-0.1), waitUntilCurrentZero())
+        Commands.race(setDutyCycleCommand(-0.1), waitUntilCurrentZeroCommand())
             .andThen(Commands.runOnce(() -> io.zeroMotors()));
     return goDownCommand;
   }

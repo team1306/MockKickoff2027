@@ -27,6 +27,8 @@ public final class Constants {
   public static class CanIds {
     public static final int ARM_MOTOR_ID = 37;
     public static final int ARM_ENCODER_ID = 38;
+    public static final int ELEVATOR_MOTOR_LEFT_ID = 39;
+    public static final int ELEVATOR_MOTOR_RIGHT_ID = 40;
   }
 
   public static enum Mode {
